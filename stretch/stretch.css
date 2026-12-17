@@ -1,0 +1,13 @@
+.stretch {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stretch > button {
+  justify-self: start;
+}
+
+.stretch [role="status"]:empty {
+  display: none;
+}
