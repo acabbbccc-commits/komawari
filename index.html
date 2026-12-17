@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コマ切りスタジオ | アニメコント編集室</title>
+<link rel="stylesheet" href="style.css?v=wide-pause-1">
+<link rel="stylesheet" href="rec/rec.css?v=wave-preview-1">
+<link rel="stylesheet" href="stretch/stretch.css?v=1">
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true">▥</span><div><strong>コマ切りスタジオ</strong><div class="small muted">アニメコント編集室</div></div></div>
+<div class="commands" aria-label="プロジェクト操作">
+<button id="reset">新規</button><button id="open">開く</button><input hidden id="openFile" type="file" accept=".json,application/json"><button id="drafts">保存リスト</button><button id="save">JSON保存</button><button id="export" class="primary">動画を書き出す</button></div></header>
+<dialog id="library" aria-labelledby="libraryTitle">
+<div class="panel-head"><h2 id="libraryTitle">保存リスト</h2><button id="closeLibrary">閉じる</button></div>
+<div class="library-body">
+<p class="small muted">このブラウザーに編集データを保存します。サイトデータを消すと保存内容も消えます。バックアップには「JSON保存」を使ってください。</p>
+<form id="newDraft"><input id="draftName" aria-label="保存名" placeholder="保存名" maxlength="75" required><button class="primary">新規保存</button></form>
+<p id="draftStatus" role="status"></p>
+<div id="draftList"></div>
+</div></dialog>
+<main>
+<section class="intro"><div><p class="kicker">絵を組む。声で演じる。</p><h1>アニメコントをつくる</h1><p>「PNG素材」で絵を配置し、「＋ 台詞」で字幕や音声を追加できます。保存したJSONは「開く」から読み込めます。</p></div><span class="tag">端末内で編集</span></section>
+<div class="workspace">
+<section class="screen panel" aria-labelledby="preview-label">
+<div class="panel-head">
+<h2 id="preview-label">プレビュー</h2>
+<div class="row preview-actions"><span class="meta" id="formatBadge">9:16 / 縦型</span><button id="fillPanels" type="button" aria-pressed="false" title="取り込んだ全コマを縦横別々に伸ばし、16:9の画面いっぱいに表示します" hidden>16:9に引き伸ばす</button></div>
+</div>
+<div class="viewer"><canvas id="preview" width="720" height="1280" aria-label="アニメのプレビュー"></canvas></div><div class="transport">
+<button id="start" aria-label="先頭に移動" title="先頭に移動">↤</button><button id="play" class="primary" aria-label="再生">▶ 再生</button><input id="scrub" aria-label="再生位置" type="range" min="0" max="10" step=".001" value="0"><output id="clock">00:00.000</output></div>
+<div class="screen-note" id="audioNotice">録音を追加するまで無音です。</div>
+</section>
+<section class="inspector panel" aria-labelledby="inspect-label"><div class="panel-head"><h2 id="inspect-label">編集</h2><span id="keyState" class="meta"></span></div><nav class="tabs" aria-label="編集項目"><button data-tab="camera" aria-pressed="true">画角</button><button data-tab="sprites" aria-pressed="false">PNG素材</button><button data-tab="lines" aria-pressed="false">台詞・音声</button><button data-tab="project" aria-pressed="false">設定</button></nav><div id="fields" class="fields"></div></section>
+<section class="timeline panel" aria-labelledby="time-label"><div class="panel-head"><div><h2 id="time-label">タイムライン</h2><span class="small muted">◆ 画の変化　<span class="legend-a">● 話者A</span>　<span class="legend-b">● 話者B</span></span></div><div class="commands"><form id="widePause"><label>長さ <input id="pauseSeconds" type="number" min="0.1" max="59" step="0.1" value="1.0" required> 秒</label><button title="再生位置に標準画角の区間を挿入し、以降のキーと台詞を後ろにずらします">＋ 引き（字幕なし）</button></form><button id="addKey">＋ キー</button><button id="addLine">＋ 台詞</button></div></div><div class="timeline-scroll"><div class="ruler-grid" id="rulerGrid"><div class="lanes-labels" aria-hidden="true"><div>秒</div><div>画・カット</div><div>話者A</div><div>話者B</div></div><div class="rail" id="rail"><div id="ticks" class="ticks"></div><div id="keys" class="track keys"></div><div id="lineA" class="track"></div><div id="lineB" class="track"></div><div class="playhead" id="playhead"></div></div></div></div>
+<div class="timeline-note">◆をクリックして編集、左右にドラッグして時刻を変更（0秒は固定）。背景をクリックして移動。台詞に音声ファイルをドロップして割り当て・差し替え（♫ は設定済み）。</div></section>
+</div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+</main>
+<script src="prop-catalog.js?v=props-2"></script><script src="engine.js?v=blank-project-1"></script><script src="yonkoma-import.js?v=blank-project-1"></script>
+<script src="rec/rec.js?v=wave-preview-4"></script>
+<script src="stretch/stretch.js?v=global-1"></script>
+<script src="ui.js?v=blank-project-1"></script>
+</body>
+</html>
